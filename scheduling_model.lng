@@ -1,0 +1,17 @@
+! STRAT-MOD-002: Multi-Objective Scheduling Model;
+! Objective 1: Maximize Profit Margin;
+MAX = TOTAL_UTILITY;
+
+! Objective 2: Maximize Satisfaction;
+! MAX = TOTAL_SATISFACTION;
+
+! Constraints: Break-even point (M1) and Max Capacity (M2);
+@FOR( SECTIONS( j, k, n):
+    @SUM( STUDENTS( i): X( i, j, k, l, n)) >= M1( j, k, n);
+    @SUM( STUDENTS( i): X( i, j, k, l, n)) <= M2( j, k, n);
+);
+
+! Teacher Availability Constraint;
+@FOR( COURSES( j):
+    X( i, j, k, l, n) <= PROF_AVAIL( j, k, l, n);
+);
